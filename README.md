@@ -11,7 +11,7 @@ Proyecto integrador de **Herramientas de Procesamiento para IA (IN1050)** · Uni
 | Integrante | Papel en el proyecto |
 |---|---|
 | Uriel Gutiérrez Mosqueira | Investigación: impacto ético y referencias |
-| Sebastián Guerrero Ambriz | Estructura del repositorio y README |
+| Sebastián Guerrero Ambriz | Estructura del repositorio, space y README |
 | Angela de la Rosa Sevilla | Investigación: el problema y soluciones existentes |
 | Alejandro Zapien Castrejón | Investigación: modelo, usuarios y requisitos |
 
