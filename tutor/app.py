@@ -5,10 +5,14 @@ os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 os.environ["HF_HUB_DISABLE_XET"] = "1"
 
 import gradio as gr
+import spaces
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
 
 MODEL_ID = "meta-llama/Llama-3.2-1B-Instruct"
+
+# Determina el dispositivo según si ZeroGPU está presente o se ejecuta localmente en CPU
+DISPOSITIVO = "cuda" if os.getenv("SPACES_ZERO_GPU") is not None else "cpu"
 
 SYSTEM_PROMPT = (
     "Eres un tutor conversacional de repaso universitario en español del equipo VRAM Squad.\n"
@@ -34,14 +38,13 @@ AVISO_VERIFICACION = (
     "Contrasta siempre esta información con los apuntes oficiales de tu curso y tu profesor.*"
 )
 
-print(f"Cargando modelo {MODEL_ID} y tokenizador...")
+print(f"Cargando modelo {MODEL_ID} y tokenizador en {DISPOSITIVO}...")
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 
 model = AutoModelForCausalLM.from_pretrained(
     MODEL_ID,
-    dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
-    device_map="auto" if torch.cuda.is_available() else None,
-)
+    torch_dtype=torch.bfloat16 if DISPOSITIVO == "cuda" else torch.float32,
+).to(DISPOSITIVO)
 
 generator = pipeline(
     "text-generation",
@@ -66,6 +69,7 @@ def extraer_texto(contenido):
     return str(contenido)
 
 
+@spaces.GPU
 def responder_tutor(mensaje, historial):
     mensajes = [{"role": "system", "content": SYSTEM_PROMPT}]
 
@@ -131,6 +135,7 @@ with gr.Blocks(title="Tutor Universitario · VRAM Squad") as demo:
         ],
         inputs=msg,
         label="Ejemplos rápidos de prueba",
+        cache_examples=False,
     )
 
     tiempo_output = gr.Textbox(
@@ -185,6 +190,11 @@ with gr.Blocks(title="Tutor Universitario · VRAM Squad") as demo:
 
     # Limpieza de sesión
     btn_limpiar.click(
+        lambda: ([], "0.00 s"), None, [chatbot, tiempo_output], queue=False
+    )
+
+if __name__ == "__main__":
+    demo.launch()
         lambda: ([], "0.00 s"), None, [chatbot, tiempo_output], queue=False
     )
 
