@@ -1,9 +1,13 @@
 # Tutor conversacional de repaso para estudiantes universitarios
- Proyecto integrador de **Herramientas de Procesamiento para IA (IN1050)** · Universidad Iberoamericana León · Otoño 2026 · Equipo **VRAM Squad**.
+
+Proyecto integrador de **Herramientas de Procesamiento para IA (IN1050)** · Universidad Iberoamericana León · Otoño 2026 · Equipo **VRAM Squad**.
 
 > Un tutor conversacional en español que ayuda a estudiantes universitarios a repasar un tema cuando no tienen a un profesor o compañero disponible, especialmente en semanas de alta carga académica. Funciona con un modelo abierto de lenguaje pequeño, ejecutado en Google Colab.
 
+---
+
 ## Equipo
+
 | Integrante | Papel en el proyecto |
 |---|---|
 | Uriel Gutiérrez Mosqueira | Investigación: impacto ético y referencias |
@@ -11,77 +15,50 @@
 | Angela de la Rosa Sevilla | Investigación: el problema y soluciones existentes |
 | Alejandro Zapien Castrejón | Investigación: modelo, usuarios y requisitos |
 
-Las fichas de cada integrante están en la carpeta [`equipo`](equipo).
+Las fichas individuales de cada integrante se encuentran en la carpeta [`equipo/`](equipo).
+
+---
 
 ## Problemática
-Los estudiantes universitarios suelen tener dudas fuera del horario de clase y no siempre hay un profesor o compañero a quien preguntar, sobre todo en semanas de exámenes y entregas. Esto deja dudas sin resolver o las lleva a buscar explicaciones dispersas en internet. Este proyecto propone una primera explicación disponible en cualquier momento, sin sustituir al profesor. El análisis completo está en [`docs/investigacion.md`](docs/investigacion.md).
 
-## Caso de uso
-- **Usuario:** estudiante universitario que quiere repasar un tema.
-- **Qué le da al sistema:** el tema o la duda, escritos en lenguaje natural.
-- **Qué recibe de vuelta:** una explicación breve en español, a nivel universitario, con la posibilidad de seguir la conversación para pedir más detalle o un ejemplo distinto.
+Los estudiantes universitarios suelen tener dudas fuera del horario de clase y no siempre hay un profesor o compañero a quien preguntar, sobre todo en semanas de exámenes y entregas finales. Esto deja dudas sin resolver o lleva al alumno a buscar explicaciones dispersas e imprecisas en internet. 
+
+Este proyecto propone una primera explicación estructurada y disponible en cualquier momento, orientada a guiar el estudio **sin sustituir la labor del docente**. El análisis completo se encuentra en [`docs/investigacion.md`](docs/investigacion.md).
+
+---
+
+## Caso de Uso
+
+* **Usuario:** Estudiante universitario que quiere repasar un tema o resolver una duda académica.
+* **Entrada al sistema:** El tema, pregunta o concepto específico, escrito en lenguaje natural.
+* **Salida del sistema:** Una explicación breve en español, a nivel universitario, con la posibilidad de dar seguimiento a la conversación para pedir mayor detalle, simplificar la explicación o solicitar un ejemplo distinto.
+
+---
 
 ## Modelo
+
 | Campo | Valor |
 |---|---|
 | Identificador | [`meta-llama/Llama-3.2-1B-Instruct`](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct) |
 | Tarea (pipeline tag) | `text-generation` (chat instruct) |
 | Parámetros | ≈ 1.23 mil millones (1.23B) |
 | Licencia | Llama 3.2 Community License |
-| Limitación declarada por sus autores | Las pruebas se realizaron principalmente en inglés y no cubrieron todos los escenarios posibles, por lo que el modelo puede producir en ocasiones respuestas inexactas, sesgadas o inapropiadas ante ciertas instrucciones. |
+| Limitación declarada | Las pruebas de los autores se realizaron principalmente en inglés y no cubrieron todos los escenarios posibles, por lo que el modelo puede producir en ocasiones respuestas inexactas, sesgadas o inapropiadas ante ciertas instrucciones. |
+|Link del Space | [aqui](https://huggingface.co/spaces/Boa2671/in1050-2-tutor)
 
-## Cómo funciona
+---
+
+## Cómo Funciona
+
 ```mermaid
 flowchart TD
-	A([Usuario ingresa texto en el modelo LLama-3.2.1]) --> |texto| B[Un modelo de voz a texto transcribe lo que dijo]
-	B --> |texto| C[Modelo escribe la respuesta]
-	C --> |texto| D{Usuario lee la respuesta}
-	D --> |texto| E[Usuario pregunta más cosas y se vuelve a llamar al modelo]
-	D --> F([Fin])
-```
-
-## Infraestructura
-Memoria mínima para los pesos del modelo, en precisión FP16 (2 bytes por parámetro):
- 
-$$
-\text{Memoria mínima} = 1.23B \times 2\ \text{bytes} \approx \ 2.46\ \text{GB}
-$$
-
-Al sumar activaciones, KV cache y overhead del framework, el consumo real en una sesión de chat típica ronda entre 4 y 6 GB de VRAM. La GPU gratuita de Colab (Tesla T4) tiene 14.56 GB de VRAM, así que el modelo cabe con margen amplio.
-
-**Dónde correrá:** localmente en **Colab con GPU**, en lugar de usar una API. El modelo es pequeño y cabe cómodamente en la T4, lo que evita costos por petición y permite iterar sobre el prompt del tutor sin depender de un proveedor externo.
-
-## Riesgo ético
-
-El riesgo principal es la \*\*responsabilidad ante un error\*\*: si el modelo explica mal un concepto, el estudiante puede memorizar información falsa y llegar así al examen. Para mitigarlo, el sistema mostrará siempre un aviso visible de que las respuestas pueden contener errores y deben verificarse con el material del curso, y se limitará el caso de uso a temas de repaso general (no a la resolución de exámenes o tareas calificadas).
-
-## Cambios respecto a la Fase 1
-
-La retroalimentación del profesor nos pidió definir qué podemos añadir nosotros al modelo. A partir de eso, el sistema incorporará:
-
-- **Un prompt de sistema** que define el comportamiento del tutor: respuestas breves en español, a nivel universitario, y pidiendo aclaración cuando la duda es ambigua.
-
-- **Un prompt de sistema** que defina el comportamiento del tutor: respuestas breves en español, a nivel universitario, y pidiendo aclaración cuando la duda es ambigua.
-- **Un modo quiz** que, a petición del estudiante, genere preguntas de práctica sobre el tema explicado para que pueda comprobar si lo entendió.
-
-
-## Siguientes pasos
-
-Para el Parcial III:
-
-- [ ] Escribir el prompt de sistema del tutor (español, nivel universitario, respuestas breves, pide aclaración si la duda es ambigua)
-- [ ] Implementar el modo quiz con un prompt que genere preguntas de práctica sobre el tema explicado
-- [ ] Mostrar el aviso de verificación en cada respuesta, incluidas las del quiz
-- [ ] Construir una interfaz sencilla de chat 
-- [ ] Probar el tutor con preguntas de distintas materias y registrar los errores, también los del quiz
-- [ ] Evaluar si la calidad en español del modelo de 1B es suficiente
-- [ ] Subir el código de la aplicación a este repositorio
-
-
-## Referencias
-1. Meta. *Llama-3.2-1B-Instruct, Model Card*. Hugging Face. <https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct>
-
-2. Meta. *Llama 3.2 Community License Agreement*. <https://www.llama.com/llama3\_2/license/>
-
-3. Meta. *Responsible Use Guide*. <https://ai.meta.com/llama/responsible-use-guide/>
+    A([Usuario ingresa su duda o tema]) --> B[Prompt de Sistema + Mensaje del Usuario]
+    B --> C[Modelo Llama-3.2-1B-Instruct en Colab]
+    C --> D[Respuesta del Tutor + Aviso de Verificación]
+    D --> E{¿El usuario entiende el tema?}
+    E -- No / Quiere profundizar --> F[Usuario pide más detalle o ejemplos]
+    F --> B
+    E -- Sí / Quiere evaluar --> G[Usuario activa Modo Quiz]
+    G --> B
+    E -- Sí / Finalizar --> H([Fin de la sesión])
 
