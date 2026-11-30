@@ -49,7 +49,6 @@ Este proyecto propone una primera explicación estructurada y disponible en cual
 
 Prueba el tutor directamente en el Space: [in1050-2-tutor](https://huggingface.co/spaces/Boa2671/in1050-2-tutor)
 
-![Captura de la app](docs/captura_app.png)
 
 ### Correrla en local
 
