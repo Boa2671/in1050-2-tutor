@@ -44,7 +44,33 @@ Este proyecto propone una primera explicación estructurada y disponible en cual
 | Parámetros | ≈ 1.23 mil millones (1.23B) |
 | Licencia | Llama 3.2 Community License |
 | Limitación declarada | Las pruebas de los autores se realizaron principalmente en inglés y no cubrieron todos los escenarios posibles, por lo que el modelo puede producir en ocasiones respuestas inexactas, sesgadas o inapropiadas ante ciertas instrucciones. |
-|Link del Space | [aqui](https://huggingface.co/spaces/Boa2671/in1050-2-tutor)
+
+## La app
+
+Prueba el tutor directamente en el Space: [in1050-2-tutor](https://huggingface.co/spaces/Boa2671/in1050-2-tutor)
+
+![Captura de la app](docs/captura_app.png)
+
+### Correrla en local
+
+```bash
+# 1. Clonar el repositorio
+git clone <URL-DE-TU-REPO>
+cd <carpeta-del-repo>
+
+# 2. Crear y activar el entorno
+python -m venv venv
+source venv/bin/activate        # En Windows: venv\Scripts\activate
+
+# 3. Instalar la receta del Space
+pip install -r requirements.txt
+
+# 4. Instalar lo que la receta no trae
+pip install gradio spaces
+
+# 5. Ejecutar
+python app.py
+```
 
 ---
 
@@ -61,4 +87,5 @@ flowchart TD
     E -- Sí / Quiere evaluar --> G[Usuario activa Modo Quiz]
     G --> B
     E -- Sí / Finalizar --> H([Fin de la sesión])
+```
 
