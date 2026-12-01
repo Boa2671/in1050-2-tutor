@@ -78,7 +78,7 @@ python app.py
 ```mermaid
 flowchart TD
     A([Usuario ingresa su duda o tema]) --> B[Prompt de Sistema + Mensaje del Usuario]
-    B --> C[Modelo Llama-3.2-1B-Instruct en Colab]
+    B --> C[Modelo en Space por ZeroGPU]
     C --> D[Respuesta del Tutor + Aviso de Verificación]
     D --> E{¿El usuario entiende el tema?}
     E -- No / Quiere profundizar --> F[Usuario pide más detalle o ejemplos]
